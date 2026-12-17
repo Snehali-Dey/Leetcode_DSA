@@ -1,0 +1,20 @@
+//lets take this example nums = [2,7,11,15], target = 9
+import java.util.HashMap;
+class Solution {
+    public int[] twoSum(int[] nums, int target)
+    {
+        HashMap<Integer,Integer> hm= new HashMap<Integer,Integer>(); // this is the declaration of hashMap
+
+        for (int i=0; i < nums.length;i++) //loop
+        {   
+            int reqd_num=target-nums[i]; // 9-2 = 7 check 7 is present in the hashmap , if not put (2,0) in the hashmap check 9-7 = 2 check if present in hashmap --> it is present so in array form 0 (index of 2) followed by 1 (index of nums (7) which is being checked in that moment )
+            if (hm.containsKey(reqd_num)) //checking whether the reqd number is present 
+            {
+                int [] arr={hm.get(reqd_num),i}; // if we get it store the index of the reqd_num followed by the index of the nums checking at that moment 
+                return arr;
+            }
+            hm.put(nums[i],i); // this is if not condition
+        }
+        return null; //this is when no number is found
+    }
+}
